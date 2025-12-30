@@ -1,0 +1,15 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: crmuser
+      MONGO_INITDB_ROOT_PASSWORD: crmpassword
+
+volumes:
+  mongo_data:
